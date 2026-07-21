@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Ini ngasih tau Tailwind v4 buat ngebaca prefix dark: kalau ada class .dark di <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -12,11 +15,23 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* 1. Settingan awal ngikutin sistem bawaan HP/Laptop */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+}
+
+/* 2. Ini class sakti buat nimpa sistem kalau tombol manual lu diklik */
+.dark {
+  --background: #0a0a0a !important;
+  --foreground: #ededed !important;
+}
+
+.light {
+  --background: #ffffff !important;
+  --foreground: #171717 !important;
 }
 
 body {
